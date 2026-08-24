@@ -20,6 +20,29 @@ class User(db.Model):
         }
 
 
+class TeamMember(db.Model):
+    __tablename__ = "team_member"
+
+    id: Mapped[int] = mapped_column(
+        primary_key=True
+    )
+
+    name: Mapped[str] = mapped_column(
+        String(120),
+        nullable=False
+    )
+
+    role: Mapped[str] = mapped_column(
+        String(120),
+        nullable=False)
+
+    def serialize(self):
+        return {
+            "id": self.id,
+            "name": self.name,
+            "role": self.role
+        }
+        
 class Task(db.Model):
     __tablename__ = "task"
 
